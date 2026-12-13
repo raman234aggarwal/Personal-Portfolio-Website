@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <script
@@ -80,8 +80,32 @@
           0 20px 60px -15px rgba(99, 102, 241, 0.25),
           inset 0 1px 0 rgba(99, 102, 241, 0.1);
       }
+      .tech-stage {
+        position: relative;
+        background:
+          linear-gradient(to top, #050505, transparent 18rem),
+          radial-gradient(ellipse 75% 80vh at 92% 36vh, #5438ae59, transparent 82%),
+          radial-gradient(ellipse 80% 88vh at 0% 10vh, #164aba47, transparent 85%),
+          linear-gradient(155deg, #080c1c, #090918 36%, #0b132a 65%, #100d21 88%);
+      }
+      .tech-stage .text-gray-500 {color: #a2adc6}
+      .glass-nav {
+        background: linear-gradient(105deg, #081129f5, #100e24f5);
+        border-color: #95baff20;
+      }
+      .glass-nav .bg-primary, .tech-stage .bg-primary, #mobileMenu .bg-primary {
+        background: linear-gradient(110deg, #235bd6, #5546d3 65%, #7340c7);
+      }
+      .glass-nav .bg-primary:hover, .tech-stage .bg-primary:hover {filter: brightness(1.12)}
+      #navbar .nav-link {white-space:nowrap;font-weight:600}
+      #navbar .nav-link:hover::after {background:var(--designer-gradient,linear-gradient(to right,#76acff,#c39aff))}
+      @media (min-width:768px) and (max-width:899px) {
+        #navbar > div {padding-inline:1rem}
+        #navbar .border-l {padding-left:.75rem}
+        #navbar a[href="#"] {font-size:1.5rem}
+      }
       .gradient-text-tech {
-        background: linear-gradient(135deg, #818cf8, #6366f1, #22d3ee);
+        background: linear-gradient(105deg, #69dcff 0%, #76acff 35%, #9797ff 66%, #c39aff 100%);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -117,10 +141,24 @@
           0 20px 60px -15px rgba(244, 63, 94, 0.25),
           inset 0 1px 0 rgba(244, 63, 94, 0.1);
       }
+      :is(#navbar, #mobileMenu) a:is([href="#packaging"], [href="#creatives"], [href="#brand-kits"]) {
+        color: #fb923c;
+        --designer-gradient: currentColor;
+      }
       .gradient-text-design {
         background: linear-gradient(135deg, #f43f5e, #f97316, #fbbf24);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+      }
+      .designer-script {
+        font-family: 'Lobster', cursive;
+        font-weight: 400;
+        font-size: 1.04em;
+        letter-spacing: normal;
+        display: inline-block;
+        line-height: 1.35;
+        padding-inline: .08em;
+        background-clip: text;
       }
       .section-design {
         position: relative;
@@ -447,6 +485,7 @@
         class="text-2xl font-semibold text-gray-300 hover:text-white"
         >Design Lab</a
       >
+      <a href="#brand-kits" onclick="toggleMobileMenu()" class="text-2xl font-semibold text-gray-300 hover:text-white">Brand Kits</a>
       <a
         href="https://mail.google.com/mail/?view=cm&to=raman234aggarwal@gmail.com"
         target="_blank"
@@ -459,16 +498,9 @@
       <div
         class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"
       >
-        <a href="#" class="text-2xl font-bold tracking-tighter group">
-          <span class="text-white">R</span
-          ><span class="text-gray-500">aman</span
-          ><span
-            class="text-primary group-hover:text-accent"
-            >.dev</span
-          >
-        </a>
+        <a href="#" aria-label="Raman.dev home" class="shrink-0 whitespace-nowrap font-mono text-2xl lg:text-3xl font-bold tracking-tighter text-white leading-none">Raman<span class="text-orange-400">.dev</span></a>
         <div
-          class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-400"
+          class="hidden md:flex items-center space-x-3 lg:space-x-8 text-sm font-medium text-gray-400"
         >
           <a href="#skills" class="nav-link hover:text-white"
             >Skills</a
@@ -483,6 +515,7 @@
           <a href="#creatives" class="nav-link hover:text-white"
             >Design Lab</a
           >
+          <a href="#brand-kits" class="nav-link hover:text-white">Brand Kits</a>
           <div
             class="flex items-center space-x-4 border-l border-gray-800 pl-8"
           >
@@ -516,6 +549,7 @@
       </div>
     </nav>
 
+    <div class="tech-stage">
     <!-- ===== HERO ===== -->
     <section
       class="min-h-screen flex items-center justify-center px-6 pt-20 relative"
@@ -530,7 +564,7 @@
           >
             Software <span class="gradient-text-tech">Engineer</span
             ><br class="hidden md:block" />
-            & Developer.
+            <span class="whitespace-nowrap">&amp; <span class="gradient-text-design designer-script">Designer.</span></span>
           </h1>
           <p class="text-gray-500 text-lg mb-10 max-w-lg leading-relaxed">
             B.Tech CSE student specializing in
@@ -544,6 +578,9 @@
               class="px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-lg shadow-indigo-500/20 btn-glow"
               >View Dev Work</a
             >
+            <a href="#packaging" class="inline-flex items-center gap-2 rounded-xl border border-orange-400/60 bg-orange-400/10 px-5 py-4 font-bold text-orange-400 hover:bg-orange-400/20 focus-visible:outline-orange-400">
+              View Design Work <i class="fas fa-arrow-down text-sm" aria-hidden="true"></i>
+            </a>
             <a
               href="https://github.com/raman234aggarwal"
               target="_blank"
@@ -915,6 +952,7 @@
       </div>
     </section>
 
+    </div>
     <!-- ===== THEME TRANSITION: TECH → DESIGN ===== -->
     <div class="theme-wave theme-wave-tech-to-design"></div>
 
@@ -1296,6 +1334,100 @@
         </div>
       </div>
     </section>
+
+    <style>
+      .kit-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+      @media(max-width:760px){.kit-grid{grid-template-columns:1fr}}
+      #kits-title {filter:drop-shadow(0 2px 0 #713624) drop-shadow(0 8px 10px #0009)}
+      #brand-kits .section-label {box-shadow:inset 0 1px 1px #ffffff40,0 3px 0 #713624,0 9px 15px #0008}
+      .kit-grid {gap:2rem}
+      .kit-grid button {
+        min-width:0;text-align:left;border-radius:1.25rem;cursor:zoom-in;display:flex;flex-direction:column;
+        background:linear-gradient(145deg,#38231e,#190f0f 58%);border:1px solid #fb923c59;
+        box-shadow:inset 0 1px 1px #ffffff45,0 2px 0 #713624,0 6px 0 #38231e,0 20px 30px #0009;
+        padding:.625rem;transform-style:preserve-3d;backdrop-filter:none;
+      }
+      .kit-grid button img {border-radius:.8rem;box-shadow:0 6px 12px #0008;transform:translateZ(12px)}
+      .kit-grid button strong {padding-inline:.75rem;transform:translateZ(6px)}
+      .kit-grid:last-child button strong {padding-block:.5rem 1.15rem}
+      @media(min-width:761px) {
+        .kit-grid button {transform:perspective(1300px) rotateY(5deg) rotateX(3deg)}
+        .kit-grid button:nth-child(even) {transform:perspective(1300px) rotateY(-5deg) rotateX(3deg)}
+      }
+      @media(prefers-reduced-motion:no-preference) and (hover:hover) {
+        .kit-grid button {transition:transform .32s ease,box-shadow .32s ease !important}
+        .kit-grid button:is(:hover,:focus-visible) {transform:perspective(1300px) translateY(-5px);box-shadow:0 3px 0 #713624,0 7px 0 #38231e,0 22px 38px #000b}
+      }
+      .kit-grid button:focus-visible {outline:3px solid #fb923c;outline-offset:4px}
+      .kit-grid img {width:100%;height:auto}
+      .kit-grid strong {display:flex;align-items:center;justify-content:space-between;width:100%;padding:1.15rem 1.25rem .3rem;font-size:1.2rem}
+      .kit-grid strong i {color:#fb923c;font-size:1rem}
+      #kit-viewer {margin:auto;background:#111;color:#fff;border-radius:12px;width:fit-content;max-width:96vw;max-height:96dvh}
+      #kit-viewer::backdrop {background:rgba(0,0,0,.88)}
+      #kit-viewer img {max-height:calc(96dvh - 4rem);max-width:96vw;object-fit:contain}
+      #kit-viewer .zoomed {max-height:none;max-width:none;width:auto}
+      html:has(#kit-viewer[open]) {overflow:hidden}
+    </style>
+    <section id="brand-kits" class="py-24 px-6 section-design bg-grid-design" aria-labelledby="kits-title">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <div class="section-label section-label-design">Brand identity</div>
+          <h2 id="kits-title" class="text-3xl md:text-5xl font-bold tracking-tight">Moodboards <span class="gradient-text-design">&amp; Brand Kits</span></h2>
+        </div>
+        <h3 class="text-2xl font-semibold mb-5"><span class="gradient-text-design">Spiritual channels</span></h3>
+        <div class="kit-grid">
+          <button class="glass-card-design" aria-haspopup="dialog">
+            <img width="1824" height="1368" loading="lazy" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Vrindavan_Brand_Identity.png-ANkDMRxiCbu8E0Ga9X72dnLGOsvUhc.webp" alt="Vrindavan Ras logo variations, devotional imagery, typography and colour palette">
+            <strong><span class="text-white">Vrindavan Ras Channel</span> <i class="fas fa-expand" aria-hidden="true"></i></strong>
+          </button>
+          <button class="glass-card-design" aria-haspopup="dialog">
+            <img width="1824" height="1368" loading="lazy" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SHRI_HARIDAS_BRAND_IDENTITY_KIT.png-dWQu7ZLPWJ7xAPKB8yAdGVhWXOXSb2.webp" alt="Shri Haridas heritage identity board with temple arches, Hindi lettering and merchandise">
+            <strong><span class="text-white">Shri Haridas Ras Channel</span> <i class="fas fa-expand" aria-hidden="true"></i></strong>
+          </button>
+        </div>
+        <h3 class="text-2xl font-semibold mt-14 mb-5"><span class="gradient-text-design">Snack brand · Popilly</span></h3>
+        <div class="kit-grid">
+          <button class="glass-card-design" aria-haspopup="dialog">
+            <strong><span class="text-white">Brand moodboard</span> <i class="fas fa-expand" aria-hidden="true"></i></strong>
+            <img class="mt-auto" width="2104" height="1184" loading="lazy" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/POPILLY_BRAND_IDENTITY_KIT.png-J7diFpIIR9JKthyafFY13YUiGCHYjG.webp" alt="Popilly moodboard featuring a lily pad logo, rounded lettering, illustrated stickers and social posts">
+          </button>
+          <button class="glass-card-design" aria-haspopup="dialog">
+            <strong><span class="text-white">Packaging &amp; mockups</span> <i class="fas fa-expand" aria-hidden="true"></i></strong>
+            <img class="mt-auto" width="2104" height="1184" loading="lazy" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/popilly_brand_idenity_kit.png-eH8q6YaGkdaMKpWw0sT2GIVi8g3u1o.webp" alt="Popilly stationery, display carton, flavour packs and brand swatches laid out together">
+          </button>
+        </div>
+      </div>
+    </section>
+    <dialog id="kit-viewer" aria-labelledby="kit-name">
+      <div class="sticky top-0 left-0 bg-neutral-900 flex items-center justify-between px-4 h-16">
+        <strong id="kit-name"></strong>
+        <button class="p-2 text-orange-400" id="kit-zoom">Zoom in</button>
+        <button class="p-2 text-2xl" aria-label="Close board" autofocus onclick="this.closest('dialog').close()">&times;</button>
+      </div>
+      <img alt="">
+    </dialog>
+    <script>
+      const viewer = document.getElementById('kit-viewer');
+      const board = viewer.querySelector('img');
+      const zoom = document.getElementById('kit-zoom');
+      document.querySelectorAll('.kit-grid button').forEach(button => {
+        button.onclick = () => {
+          const image = button.querySelector('img');
+          board.src = image.src;
+          board.alt = image.alt;
+          document.getElementById('kit-name').textContent = button.querySelector('strong').textContent;
+          board.classList.remove('zoomed');
+          zoom.textContent = 'Zoom in';
+          viewer.showModal();
+          viewer.scrollTo(0,0);
+        };
+      });
+      zoom.onclick = () => {
+        zoom.textContent = board.classList.toggle('zoomed') ? 'Fit image' : 'Zoom in';
+        viewer.scrollTo(0,0);
+      };
+      viewer.onclick = event => { if(event.target === viewer) viewer.close(); };
+    </script>
 
     <!-- ===== THEME TRANSITION: DESIGN → NEUTRAL ===== -->
     <div class="theme-wave theme-wave-design-to-tech"></div>
